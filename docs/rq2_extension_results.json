@@ -1,0 +1,619 @@
+{
+  "test_set_rule": "choices on 2014-2015 validation only; test scored once for the chosen challenger",
+  "deployment_rule": "adopt if validation AUC >= v1 + 0.005 and test AUC >= v1 test AUC",
+  "v1_test_auc": 0.6687,
+  "w1a_shap_direction": {
+    "n_locations": {
+      "mean_abs_shap": 0.2263,
+      "spearman_value_vs_shap": -0.9,
+      "reading": "higher value lowers risk"
+    },
+    "sponsor_prior_completion_rate": {
+      "mean_abs_shap": 0.1795,
+      "spearman_value_vs_shap": -0.902,
+      "reading": "higher value lowers risk"
+    },
+    "elig_criteria_lines": {
+      "mean_abs_shap": 0.129,
+      "spearman_value_vs_shap": 0.897,
+      "reading": "higher value raises risk"
+    },
+    "who_masked_n": {
+      "mean_abs_shap": 0.1261,
+      "spearman_value_vs_shap": -0.76,
+      "reading": "higher value lowers risk"
+    },
+    "is_phase3": {
+      "mean_abs_shap": 0.0855,
+      "spearman_value_vs_shap": -0.827,
+      "reading": "higher value lowers risk"
+    },
+    "n_secondary_outcomes": {
+      "mean_abs_shap": 0.0826,
+      "spearman_value_vs_shap": -0.88,
+      "reading": "higher value lowers risk"
+    },
+    "n_primary_outcomes": {
+      "mean_abs_shap": 0.0788,
+      "spearman_value_vs_shap": -0.791,
+      "reading": "higher value lowers risk"
+    },
+    "fda_has_orphan": {
+      "mean_abs_shap": 0.0673,
+      "spearman_value_vs_shap": 0.606,
+      "reading": "higher value raises risk"
+    },
+    "n_arms": {
+      "mean_abs_shap": 0.0637,
+      "spearman_value_vs_shap": -0.375,
+      "reading": "higher value lowers risk"
+    },
+    "assignee_portfolio_size": {
+      "mean_abs_shap": 0.0569,
+      "spearman_value_vs_shap": 0.189,
+      "reading": "higher value raises risk"
+    }
+  },
+  "w1b_topk": [
+    {
+      "k": 3,
+      "features": [
+        "n_locations",
+        "sponsor_prior_completion_rate",
+        "elig_criteria_lines"
+      ],
+      "val_auc": 0.6188,
+      "test_auc": 0.6375,
+      "test_ci95": [
+        0.6258,
+        0.6484
+      ],
+      "share_of_full_gain_over_chance": 0.815
+    },
+    {
+      "k": 5,
+      "features": [
+        "n_locations",
+        "sponsor_prior_completion_rate",
+        "elig_criteria_lines",
+        "who_masked_n",
+        "n_secondary_outcomes"
+      ],
+      "val_auc": 0.6318,
+      "test_auc": 0.6448,
+      "test_ci95": [
+        0.6329,
+        0.6557
+      ],
+      "share_of_full_gain_over_chance": 0.858
+    },
+    {
+      "k": 10,
+      "features": [
+        "n_locations",
+        "sponsor_prior_completion_rate",
+        "elig_criteria_lines",
+        "who_masked_n",
+        "n_secondary_outcomes",
+        "n_primary_outcomes",
+        "is_phase3",
+        "fda_n_efficacy_suppl",
+        "n_arms",
+        "assignee_portfolio_size"
+      ],
+      "val_auc": 0.6431,
+      "test_auc": 0.6634,
+      "test_ci95": [
+        0.6526,
+        0.6735
+      ],
+      "share_of_full_gain_over_chance": 0.969
+    },
+    {
+      "k": 15,
+      "features": "top 15",
+      "val_auc": 0.6477,
+      "test_auc": 0.6646,
+      "test_ci95": [
+        0.6537,
+        0.6751
+      ],
+      "share_of_full_gain_over_chance": 0.976
+    },
+    {
+      "k": 20,
+      "features": "top 20",
+      "val_auc": 0.6501,
+      "test_auc": 0.6662,
+      "test_ci95": [
+        0.6554,
+        0.6767
+      ],
+      "share_of_full_gain_over_chance": 0.985
+    },
+    {
+      "k": 46,
+      "features": "top 46",
+      "val_auc": 0.6538,
+      "test_auc": 0.6687,
+      "test_ci95": [
+        0.6578,
+        0.6797
+      ],
+      "share_of_full_gain_over_chance": 1.0
+    }
+  ],
+  "w1b_validation_ranking": [
+    {
+      "feature": "n_locations",
+      "mean_abs_shap_val": 0.2428
+    },
+    {
+      "feature": "sponsor_prior_completion_rate",
+      "mean_abs_shap_val": 0.1575
+    },
+    {
+      "feature": "elig_criteria_lines",
+      "mean_abs_shap_val": 0.1461
+    },
+    {
+      "feature": "who_masked_n",
+      "mean_abs_shap_val": 0.0987
+    },
+    {
+      "feature": "n_secondary_outcomes",
+      "mean_abs_shap_val": 0.0876
+    },
+    {
+      "feature": "n_primary_outcomes",
+      "mean_abs_shap_val": 0.0766
+    },
+    {
+      "feature": "is_phase3",
+      "mean_abs_shap_val": 0.0654
+    },
+    {
+      "feature": "fda_n_efficacy_suppl",
+      "mean_abs_shap_val": 0.061
+    },
+    {
+      "feature": "n_arms",
+      "mean_abs_shap_val": 0.0588
+    },
+    {
+      "feature": "assignee_portfolio_size",
+      "mean_abs_shap_val": 0.0523
+    },
+    {
+      "feature": "assignee_pharma_share",
+      "mean_abs_shap_val": 0.0449
+    },
+    {
+      "feature": "sponsor_prior_trials",
+      "mean_abs_shap_val": 0.0442
+    },
+    {
+      "feature": "n_countries",
+      "mean_abs_shap_val": 0.0431
+    },
+    {
+      "feature": "ob_patent_span_years",
+      "mean_abs_shap_val": 0.0408
+    },
+    {
+      "feature": "n_interventions",
+      "mean_abs_shap_val": 0.0386
+    }
+  ],
+  "w1c_clustered_logit": {
+    "n": 39437,
+    "clusters": 6324,
+    "rows": [
+      {
+        "term": "sponsor_prior_completion_rate",
+        "unit": "per 1 SD",
+        "odds_ratio": 0.84,
+        "ci95": [
+          0.812,
+          0.869
+        ],
+        "p": 5.86e-24,
+        "p_holm": 7.62e-23,
+        "significant_after_holm": true
+      },
+      {
+        "term": "n_locations",
+        "unit": "per 1 SD of log(1 + count)",
+        "odds_ratio": 0.775,
+        "ci95": [
+          0.735,
+          0.818
+        ],
+        "p": 1.92e-20,
+        "p_holm": 2.31e-19,
+        "significant_after_holm": true
+      },
+      {
+        "term": "elig_criteria_lines",
+        "unit": "per 1 SD of log(1 + count)",
+        "odds_ratio": 1.215,
+        "ci95": [
+          1.164,
+          1.269
+        ],
+        "p": 4.22e-19,
+        "p_holm": 4.64e-18,
+        "significant_after_holm": true
+      },
+      {
+        "term": "fda_n_efficacy_suppl_missing",
+        "unit": "missing vs present",
+        "odds_ratio": 1.248,
+        "ci95": [
+          1.161,
+          1.341
+        ],
+        "p": 1.75e-09,
+        "p_holm": 1.75e-08,
+        "significant_after_holm": true
+      },
+      {
+        "term": "who_masked_n",
+        "unit": "per 1 SD",
+        "odds_ratio": 0.905,
+        "ci95": [
+          0.871,
+          0.939
+        ],
+        "p": 1.66e-07,
+        "p_holm": 1.5e-06,
+        "significant_after_holm": true
+      },
+      {
+        "term": "is_phase3",
+        "unit": "yes vs no",
+        "odds_ratio": 0.818,
+        "ci95": [
+          0.759,
+          0.882
+        ],
+        "p": 1.69e-07,
+        "p_holm": 1.5e-06,
+        "significant_after_holm": true
+      },
+      {
+        "term": "n_arms",
+        "unit": "per 1 SD of log(1 + count)",
+        "odds_ratio": 0.916,
+        "ci95": [
+          0.885,
+          0.948
+        ],
+        "p": 5.43e-07,
+        "p_holm": 3.8e-06,
+        "significant_after_holm": true
+      },
+      {
+        "term": "n_secondary_outcomes",
+        "unit": "per 1 SD of log(1 + count)",
+        "odds_ratio": 0.926,
+        "ci95": [
+          0.89,
+          0.963
+        ],
+        "p": 0.000136,
+        "p_holm": 0.000817,
+        "significant_after_holm": true
+      },
+      {
+        "term": "n_primary_outcomes",
+        "unit": "per 1 SD of log(1 + count)",
+        "odds_ratio": 0.945,
+        "ci95": [
+          0.917,
+          0.975
+        ],
+        "p": 0.000318,
+        "p_holm": 0.00159,
+        "significant_after_holm": true
+      },
+      {
+        "term": "sponsor_prior_completion_rate_missing",
+        "unit": "missing vs present",
+        "odds_ratio": 0.908,
+        "ci95": [
+          0.835,
+          0.987
+        ],
+        "p": 0.0236,
+        "p_holm": 0.0944,
+        "significant_after_holm": false
+      },
+      {
+        "term": "fda_n_efficacy_suppl",
+        "unit": "per 1 SD of log(1 + count)",
+        "odds_ratio": 0.972,
+        "ci95": [
+          0.944,
+          1.0
+        ],
+        "p": 0.0524,
+        "p_holm": 0.157,
+        "significant_after_holm": false
+      },
+      {
+        "term": "assignee_portfolio_size_missing",
+        "unit": "missing vs present",
+        "odds_ratio": 0.879,
+        "ci95": [
+          0.749,
+          1.033
+        ],
+        "p": 0.117,
+        "p_holm": 0.233,
+        "significant_after_holm": false
+      },
+      {
+        "term": "assignee_portfolio_size",
+        "unit": "per 1 SD of log(1 + count)",
+        "odds_ratio": 1.056,
+        "ci95": [
+          0.984,
+          1.134
+        ],
+        "p": 0.13,
+        "p_holm": 0.233,
+        "significant_after_holm": false
+      }
+    ]
+  },
+  "w2_new_features": [
+    {
+      "feature": "area_oncology",
+      "non_missing": 1.0,
+      "univariate_auc": 0.5693,
+      "flag": false
+    },
+    {
+      "feature": "area_neurology_psychiatry",
+      "non_missing": 1.0,
+      "univariate_auc": 0.5043,
+      "flag": false
+    },
+    {
+      "feature": "area_infectious_disease",
+      "non_missing": 1.0,
+      "univariate_auc": 0.512,
+      "flag": false
+    },
+    {
+      "feature": "area_metabolic_endocrine",
+      "non_missing": 1.0,
+      "univariate_auc": 0.5155,
+      "flag": false
+    },
+    {
+      "feature": "area_cardiovascular",
+      "non_missing": 1.0,
+      "univariate_auc": 0.5006,
+      "flag": false
+    },
+    {
+      "feature": "im_single_group",
+      "non_missing": 1.0,
+      "univariate_auc": 0.5457,
+      "flag": false
+    },
+    {
+      "feature": "im_crossover",
+      "non_missing": 1.0,
+      "univariate_auc": 0.5109,
+      "flag": false
+    },
+    {
+      "feature": "im_sequential_or_factorial",
+      "non_missing": 1.0,
+      "univariate_auc": 0.5006,
+      "flag": false
+    },
+    {
+      "feature": "pp_prevention",
+      "non_missing": 1.0,
+      "univariate_auc": 0.5037,
+      "flag": false
+    },
+    {
+      "feature": "pp_supportive_care",
+      "non_missing": 1.0,
+      "univariate_auc": 0.5003,
+      "flag": false
+    },
+    {
+      "feature": "pp_diagnostic_basic_other",
+      "non_missing": 1.0,
+      "univariate_auc": 0.502,
+      "flag": false
+    },
+    {
+      "feature": "single_sex",
+      "non_missing": 1.0,
+      "univariate_auc": 0.502,
+      "flag": false
+    },
+    {
+      "feature": "healthy_volunteers_flag",
+      "non_missing": 1.0,
+      "univariate_auc": 0.518,
+      "flag": false
+    },
+    {
+      "feature": "min_age_years",
+      "non_missing": 0.973,
+      "univariate_auc": 0.5163,
+      "flag": false
+    },
+    {
+      "feature": "max_age_years",
+      "non_missing": 0.469,
+      "univariate_auc": 0.5079,
+      "flag": false
+    },
+    {
+      "feature": "includes_children",
+      "non_missing": 1.0,
+      "univariate_auc": 0.506,
+      "flag": false
+    },
+    {
+      "feature": "elig_criteria_chars_n",
+      "non_missing": 1.0,
+      "univariate_auc": 0.5493,
+      "flag": false
+    },
+    {
+      "feature": "n_conditions",
+      "non_missing": 1.0,
+      "univariate_auc": 0.5232,
+      "flag": false
+    },
+    {
+      "feature": "has_us_site",
+      "non_missing": 1.0,
+      "univariate_auc": 0.5373,
+      "flag": false
+    },
+    {
+      "feature": "us_only",
+      "non_missing": 1.0,
+      "univariate_auc": 0.5563,
+      "flag": false
+    },
+    {
+      "feature": "has_nondrug_component",
+      "non_missing": 1.0,
+      "univariate_auc": 0.5138,
+      "flag": false
+    }
+  ],
+  "w3_candidates_validation_auc": {
+    "C0 v1 settings, 46 predictors": 0.6538,
+    "C1 v1 settings, + new predictors": 0.677,
+    "C2 tuned boosting, + new predictors": 0.6857,
+    "C3 random forest, + new predictors": 0.6793,
+    "C4 blend: tuned boosting + forest": 0.6874,
+    "C5 tuned boosting, recency-weighted": 0.6845
+  },
+  "w3_tuned_params": {
+    "learning_rate": 0.01605912540219777,
+    "max_depth": 8,
+    "max_leaf_nodes": 55,
+    "min_samples_leaf": 258,
+    "l2_regularization": 3.794656857915775,
+    "max_features": 0.5017483217923281
+  },
+  "w3_rf_leaf": 5,
+  "w3_chosen": "C2 tuned boosting, + new predictors",
+  "test_once": {
+    "challenger": "C2 tuned boosting, + new predictors",
+    "validation_auc": 0.6857,
+    "v1_validation_auc": 0.6538,
+    "test_auc": 0.6993,
+    "test_auc_ci95": [
+      0.6892,
+      0.7094
+    ],
+    "v1_test_auc": 0.6687,
+    "delta_vs_v1": {
+      "delta": 0.0305,
+      "ci95": [
+        0.0241,
+        0.0372
+      ],
+      "p_two_sided": 0.0
+    },
+    "n_predictors": 67,
+    "fit_seconds": 5.8,
+    "calibration_offset": -1.2008,
+    "mean_predicted_recalibrated": 0.2182,
+    "observed_rate": 0.2523,
+    "brier_recalibrated": 0.1696,
+    "brier_no_information": 0.1907,
+    "sensitivity": 0.6335,
+    "specificity": 0.652,
+    "precision": 0.3806,
+    "balanced_accuracy": 0.6428,
+    "top_decile_rate": 0.5668,
+    "top_decile_lift": 2.246,
+    "top_quintile_capture": 0.3736,
+    "adopted_for_deployment": true
+  },
+  "rq2b_robustness_patent_block_in_challenger": {
+    "delta": -0.0017,
+    "ci95": [
+      -0.0047,
+      0.0014
+    ],
+    "p_two_sided": 0.284
+  },
+  "robustness_excluding_withdrawn": {
+    "n_test_kept": 11889,
+    "n_withdrawn_dropped": 828,
+    "v1_test_auc": 0.6288,
+    "challenger_test_auc": 0.6643,
+    "zero_site_share_withdrawn": 0.383,
+    "zero_site_share_others": 0.017
+  },
+  "challenger_shap_top10": [
+    {
+      "feature": "n_locations",
+      "mean_abs_shap": 0.2505,
+      "new": false
+    },
+    {
+      "feature": "area_oncology",
+      "mean_abs_shap": 0.1569,
+      "new": true
+    },
+    {
+      "feature": "sponsor_prior_completion_rate",
+      "mean_abs_shap": 0.1495,
+      "new": false
+    },
+    {
+      "feature": "has_us_site",
+      "mean_abs_shap": 0.1282,
+      "new": true
+    },
+    {
+      "feature": "n_primary_outcomes",
+      "mean_abs_shap": 0.083,
+      "new": false
+    },
+    {
+      "feature": "n_secondary_outcomes",
+      "mean_abs_shap": 0.0737,
+      "new": false
+    },
+    {
+      "feature": "elig_criteria_lines",
+      "mean_abs_shap": 0.0699,
+      "new": false
+    },
+    {
+      "feature": "healthy_volunteers_flag",
+      "mean_abs_shap": 0.0646,
+      "new": true
+    },
+    {
+      "feature": "min_age_years",
+      "mean_abs_shap": 0.0572,
+      "new": true
+    },
+    {
+      "feature": "us_only",
+      "mean_abs_shap": 0.0562,
+      "new": true
+    }
+  ],
+  "artefact_v2": "models/termination_model_v2.joblib"
+}
