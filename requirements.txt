@@ -8,3 +8,4 @@ lifelines>=0.27
 matplotlib>=3.7
 shap>=0.44
 scikit-survival>=0.22
+optuna>=4.0

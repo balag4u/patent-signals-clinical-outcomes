@@ -12,6 +12,11 @@ not valid. The output is decision support for a human reviewer, not a funding
 rule.
 
     python scripts/deploy/score_trials.py INPUT.parquet OUTPUT.csv
+    python scripts/deploy/score_trials.py INPUT.parquet OUTPUT.csv --model models/termination_model_v2.joblib
+
+The default is the reported model (models/termination_model.joblib). A model saved
+by scripts/analysis/rq2_extension.py also needs the raw registry columns its extra
+predictors are built from; they are derived here with the same code as in training.
 """
 
 import sys
@@ -23,11 +28,17 @@ import pandas as pd
 import shap
 
 ROOT = Path(__file__).resolve().parents[2]
-ART = joblib.load(ROOT / "models" / "termination_model.joblib")
+sys.path.insert(0, str(ROOT / "scripts" / "analysis"))
+ART = None
 
 
-def main(src, dst):
+def main(src, dst, model_path=None):
+    global ART
+    ART = joblib.load(model_path or ROOT / "models" / "termination_model.joblib")
     df = pd.read_parquet(src) if str(src).endswith(".parquet") else pd.read_csv(src)
+    if ART.get("feature_builder"):
+        from extension_features import add_extension_features
+        add_extension_features(df)
     missing = [c for c in ART["features"] if c not in df.columns]
     if missing:
         sys.exit(f"input lacks {len(missing)} predictor columns, e.g. {missing[:5]}")
@@ -36,7 +47,7 @@ def main(src, dst):
     risk = 1 / (1 + np.exp(-(np.log(raw / (1 - raw)) + ART["calibration_offset"])))
     edges = np.asarray(ART["reference_decile_edges"])
     decile = np.clip(np.searchsorted(edges, risk, side="right"), 1, 10)
-    sv = shap.TreeExplainer(ART["model"]).shap_values(X)
+    sv = shap.TreeExplainer(ART.get("explain_model") or ART["model"]).shap_values(X)
     drivers = []
     for row in sv:
         top = np.argsort(-np.abs(row))[:3]
@@ -54,6 +65,12 @@ def main(src, dst):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    args = sys.argv[1:]
+    model = None
+    if "--model" in args:
+        i = args.index("--model")
+        model = args[i + 1]
+        args = args[:i] + args[i + 2:]
+    if len(args) != 2:
         sys.exit(__doc__)
-    main(sys.argv[1], sys.argv[2])
+    main(args[0], args[1], model)
