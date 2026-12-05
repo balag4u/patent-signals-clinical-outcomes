@@ -15,7 +15,7 @@ from them.
 | AACT | `https://aact.ctti-clinicaltrials.org/download` | Disease categories, used to form the six groups for RQ4 |
 | FDA Orange Book | `https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files` | Patents and exclusivity for conventional drugs |
 | FDA Purple Book | `https://www.accessdata.fda.gov/drugsatfda_docs/PurpleBook/` | Biologic medicines and biosimilar status |
-| Drugs@FDA | `https://www.fda.gov/drugs/drug-approvals-and-databases/drugfda-data-files` | Regulatory pathway and special designations |
+| Drugs@FDA | `https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files` | Regulatory pathway and special designations |
 | openFDA | `https://open.fda.gov/data/downloads/` | The official substance registry, used to standardise drug names |
 | FAERS | `https://fis.fda.gov/content/Exports/faers_ascii_YYYYQn.zip` | Reported side effects |
 | Open Targets | `https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/26.09/` | Genetic evidence, and the synonyms that decode company code names |
