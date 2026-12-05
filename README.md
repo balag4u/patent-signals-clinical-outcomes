@@ -47,6 +47,49 @@ just observing what patients already take.
 - The sample size calculation calls for 9,786 usable trials once trials are
   allowed to cluster within sponsors; see `docs/PROJECT_GUIDE.md`
 
+## Extension: which predictors matter, and a stronger model for deployment
+
+`scripts/analysis/rq2_extension.py` follows up on RQ2 for the deployment side of
+the project. It does **not** change the research questions or their answers:
+RQ2 is still answered by the reported model above (test AUC 0.669), and the
+patent result stands.
+
+**Which predictors matter.** Two lenses agree. In SHAP terms, the reported
+model leans on site count, the sponsor's track record, eligibility length and
+masking, and the top 10 predictors carry 97% of its gain over chance. In a
+logistic regression on all 39,437 trials, clustered on the sponsor group with a
+Holm correction, 9 leading predictors stay significant: more sites, a better
+sponsor record, more masking, Phase III and more arms lower the odds of
+stopping; longer eligibility criteria and having no FDA application on file
+raise them. These are associations, not causes.
+
+**A stronger deployment model (v2).** Twenty-one more start-date fields from the
+registered protocol were added (disease area, design model, purpose, age limits,
+healthy volunteers, single sex, US sites, number of conditions, non-drug arms),
+each screened for leakage (none scores above AUC 0.57 on its own). Six candidate
+models were fixed in advance and compared on the 2014-2015 validation years
+only; the test years were then scored once.
+
+| Model | Validation AUC | Test AUC (2016-2019) |
+|---|---|---|
+| v1, reported (46 predictors) | 0.654 | 0.669 (95% CI 0.658 to 0.680) |
+| v2, tuned boosting, 67 predictors | 0.686 | **0.699** (95% CI 0.689 to 0.709) |
+
+The gain is +0.030 (95% CI +0.024 to +0.037). The v2 model's highest risk tenth
+stops 56.7% of the time. It met the deployment rule fixed in advance (validation
+AUC at least 0.005 above v1, and test AUC not lower), so it is saved as
+`models/termination_model_v2.joblib`; the reported model is unchanged.
+
+Two checks. Inside v2 the patent block still adds nothing (-0.0017, p = 0.28).
+Without withdrawn trials, 38% of which list no sites in the 2026 registry
+snapshot, AUC falls to 0.629 for v1 and 0.664 for v2: the gain holds, but both
+headline figures may be somewhat optimistic (see Known limits).
+
+```bash
+python scripts/analysis/rq2_extension.py      # about 12 minutes; runs interim_eda.py first
+python scripts/deploy/score_trials.py INPUT.parquet OUTPUT.csv --model models/termination_model_v2.joblib
+```
+
 ## Running it yourself
 
 ```bash
